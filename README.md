@@ -97,7 +97,7 @@ python -m src.inference.realtime_demo --checkpoint outputs/best_model.pt
      ```text
      My Drive / data science project / DeepFER: Facial Emotion Recognition Using Deep Learning / Face Emotion Recognition Dataset.zip
      ```
-     (Colab path: `/content/drive/MyDrive/data science project/DeepFER: Facial Emotion Recognition Using Deep Learning/Face Emotion Recognition Dataset.zip`).
+     (Colab path: `/content/drive/MyDrive/Data Science project/ DeepFER: Facial Emotion Recognition Using Deep Learning/Face Emotion Recognition Dataset.zip` — note the capital `Data Science project` and the leading space before `DeepFER`).
   2. Open `notebooks/DeepFER_Capstone.ipynb` in Google Colab, select **Runtime -> Change runtime type -> T4 GPU**, and run Section `1.2`.
   3. The setup cell automatically clones this repository, mounts Google Drive, verifies the ZIP exists, extracts it to `/content/fer_data/`, auto-detects the shallowest directory containing both `train/` and `validation/`, sets `DEEPFER_DATA_DIR`, and validates all 7 emotion folders.
   4. Alternatively, set `os.environ["DEEPFER_DATA_DIR"] = "/path/to/images"` before running Section `1.2`.
