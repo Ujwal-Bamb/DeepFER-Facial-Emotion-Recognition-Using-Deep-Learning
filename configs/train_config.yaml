@@ -1,0 +1,25 @@
+# DeepFER training configuration.
+# data_dir can also be overridden by the DEEPFER_DATA_DIR environment variable.
+data_dir: "../images"
+output_dir: "outputs"
+
+img_size: 48
+batch_size: 64
+epochs: 30
+lr: 0.001
+weight_decay: 0.0001
+seed: 42
+patience: 7
+use_class_weights: true
+
+# Model options: "custom_cnn", "mobilenet_v2", "resnet18", "efficientnet_b0", "mobilenet_v3_small"
+# For pretrained MobileNetV2 transfer learning, set:
+#   model_name: "mobilenet_v2"
+#   pretrained: true
+#   in_channels: 3
+#   img_size: 96  # or 224 on GPU
+model_name: "custom_cnn"
+pretrained: false
+num_workers: 0
+in_channels: 1
+dropout: 0.3

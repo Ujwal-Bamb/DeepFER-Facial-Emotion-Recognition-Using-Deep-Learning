@@ -1,0 +1,15 @@
+# Pinned to the verified local Python 3.13 environment where installed.
+# In Google Colab GPU runtimes, keep the preinstalled CUDA torch/torchvision
+# or install matching versions for your CUDA toolkit.
+torch==2.10.0
+torchvision==0.25.0
+opencv-python==4.11.0.86
+pillow==11.3.0
+numpy==2.3.1
+pandas==2.3.1
+scikit-learn==1.7.1
+matplotlib==3.10.3
+seaborn==0.13.2
+pyyaml==6.0.3
+mlflow==3.17.0
+pytest==9.1.1

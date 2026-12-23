@@ -1,0 +1,95 @@
+# DeepFER: Facial Emotion Recognition
+
+PyTorch pipeline for 7-class facial emotion recognition with dataset auditing, class-imbalance handling, baseline and transfer-learning models, Grad-CAM explainability, MLflow tracking, and a real-time webcam demo.
+
+Raw images and trained model weights are intentionally excluded from Git tracking. Configure dataset location through `configs/train_config.yaml`, the `DEEPFER_DATA_DIR` environment variable, or a mounted Google Drive path in Colab.
+
+## Emotion Classes and Dataset Counts
+
+Counts reflect the local FER dataset split stored outside the repository at `../images`:
+
+| Class Index | Emotion | Train Count | Validation Count | Total |
+| --- | --- | ---: | ---: | ---: |
+| 0 | angry | 3,993 | 960 | 4,953 |
+| 1 | disgust | 436 | 111 | 547 |
+| 2 | fear | 4,103 | 1,018 | 5,121 |
+| 3 | happy | 7,164 | 1,825 | 8,989 |
+| 4 | neutral | 4,982 | 1,216 | 6,198 |
+| 5 | sad | 4,938 | 1,139 | 6,077 |
+| 6 | surprise | 3,205 | 797 | 4,002 |
+| **Total** | | **28,821** | **7,066** | **35,887** |
+
+Note: If your extracted `images/` folder contains a nested duplicate `images/images/` directory, `src/data/audit.py` and `src/data/dataset.py` intentionally read only `train/<class>/` and `validation/<class>/`.
+
+## Verified Dataset Audit Summary
+
+Computed via `python -m src.data.audit --data-dir "../images" --output reports/audit_report.json`:
+
+- **Train**: 28,821 valid, 0 corrupt, 27,560 unique SHA-256 hashes, 1,055 duplicate groups (1,261 extra files), all `48x48` grayscale (`L`).
+- **Validation**: 7,066 valid, 0 corrupt, 6,984 unique SHA-256 hashes, 77 duplicate groups (82 extra files), all `48x48` grayscale (`L`).
+- **Cross-split overlap**: 510 exact SHA-256 hashes appear in both `train` and `validation`. Keep this leakage finding in mind (or build a deduplicated manifest) when interpreting final validation metrics.
+
+## Evaluation Metrics Summary
+
+Update this table after each logged training run (`outputs/*_metrics.json` and MLflow). Do not commit fabricated numbers.
+
+| Model | Input | Class Weights | Val Accuracy | Macro F1 | Weighted F1 | Notes |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| CustomEmotionCNN | 48x48 Gray | Yes | TBD | TBD | TBD | Baseline trained from scratch |
+| MobileNetV2 | 96x96 RGB | Yes | TBD | TBD | TBD | Primary transfer learning (2-stage) |
+| ResNet-18 | 224x224 RGB | Yes | TBD | TBD | TBD | Optional comparison backbone |
+| EfficientNet-B0 | 224x224 RGB | Yes | TBD | TBD | TBD | Optional comparison backbone |
+
+## Repository Structure
+
+```text
+deepfer-facial-emotion-recognition/
+  configs/train_config.yaml
+  notebooks/DeepFER_Capstone.ipynb
+  reports/
+    figures/.gitkeep
+    project_summary.md
+  src/
+    config.py
+    data/
+      audit.py
+      dataset.py
+      transforms.py
+    models/
+      custom_cnn.py
+      transfer_model.py
+    training/train.py
+    evaluation/
+      metrics.py
+      gradcam.py
+    inference/realtime_demo.py
+  tests/test_pipeline.py
+  requirements.txt
+```
+
+## Quickstart
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+
+# 1. Audit images for corruption, resolutions, duplicates, and split leakage
+python -m src.data.audit --data-dir "../images" --output reports/audit_report.json
+
+# 2. Train baseline model (override path with DEEPFER_DATA_DIR if needed)
+python -m src.training.train --config configs/train_config.yaml
+
+# 3. Run unit tests
+pytest -q
+
+# 4. Run real-time webcam demo (after training)
+python -m src.inference.realtime_demo --checkpoint outputs/best_model.pt
+```
+
+## Links and Pointers
+
+- **GitHub Repository**: https://github.com/Ujwal-Bamb/DeepFER-Facial-Emotion-Recognition-Using-Deep-Learning
+- **Capstone Notebook**: `notebooks/DeepFER_Capstone.ipynb`
+- **Dataset Access**: Raw facial images are intentionally excluded from GitHub. Download the 7-class FER dataset separately (structured as `train/<emotion>/` and `validation/<emotion>/`), then set `DEEPFER_DATA_DIR` to the extracted folder path (or place it in `data_dir` configured in `configs/train_config.yaml`).
+- **Demo Video**: TBD (add link after recording).

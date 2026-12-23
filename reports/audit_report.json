@@ -1,0 +1,254 @@
+{
+  "data_dir": "..\\images",
+  "classes": [
+    "angry",
+    "disgust",
+    "fear",
+    "happy",
+    "neutral",
+    "sad",
+    "surprise"
+  ],
+  "splits": {
+    "train": {
+      "split_dir": "..\\images\\train",
+      "total_valid_images": 28821,
+      "corrupt_count": 0,
+      "corrupt_files": [],
+      "class_counts": {
+        "angry": 3993,
+        "disgust": 436,
+        "fear": 4103,
+        "happy": 7164,
+        "neutral": 4982,
+        "sad": 4938,
+        "surprise": 3205
+      },
+      "unique_hashes": 27560,
+      "duplicate_group_count": 1055,
+      "duplicate_extra_files": 1261,
+      "top_resolutions": {
+        "48x48": 28821
+      },
+      "color_modes": {
+        "L": 28821
+      }
+    },
+    "validation": {
+      "split_dir": "..\\images\\validation",
+      "total_valid_images": 7066,
+      "corrupt_count": 0,
+      "corrupt_files": [],
+      "class_counts": {
+        "angry": 960,
+        "disgust": 111,
+        "fear": 1018,
+        "happy": 1825,
+        "neutral": 1216,
+        "sad": 1139,
+        "surprise": 797
+      },
+      "unique_hashes": 6984,
+      "duplicate_group_count": 77,
+      "duplicate_extra_files": 82,
+      "top_resolutions": {
+        "48x48": 7066
+      },
+      "color_modes": {
+        "L": 7066
+      }
+    }
+  },
+  "leakage_check": {
+    "overlapping_hash_count": 510,
+    "sample_overlaps": [
+      {
+        "sha256": "0007a9cdfcdc57487231d5ae31c543621cd95c2d36610074a95db09b060a57d8",
+        "train_paths": [
+          "..\\images\\train\\surprise\\29997.jpg"
+        ],
+        "val_paths": [
+          "..\\images\\validation\\surprise\\13205.jpg"
+        ]
+      },
+      {
+        "sha256": "001b4b1c0bc0355e3df9079191a4cdce678fa324ca5d8f2b268eb3488b443203",
+        "train_paths": [
+          "..\\images\\train\\surprise\\11364.jpg",
+          "..\\images\\train\\surprise\\16707.jpg"
+        ],
+        "val_paths": [
+          "..\\images\\validation\\surprise\\20584.jpg"
+        ]
+      },
+      {
+        "sha256": "00e3078e891ff7c88cffa7040b816b7a2ae4bb38a68e3f5d84c20cc7d12357b5",
+        "train_paths": [
+          "..\\images\\train\\happy\\2456.jpg"
+        ],
+        "val_paths": [
+          "..\\images\\validation\\happy\\10992.jpg"
+        ]
+      },
+      {
+        "sha256": "00e32203eb7b9c880c36df064e60cc19ad54c04a0f84ed21828e2b32d12c4f3d",
+        "train_paths": [
+          "..\\images\\train\\surprise\\19774.jpg",
+          "..\\images\\train\\surprise\\34817.jpg"
+        ],
+        "val_paths": [
+          "..\\images\\validation\\surprise\\31781.jpg"
+        ]
+      },
+      {
+        "sha256": "012196db4f177cfdc5aab61d4d2ccdf0aa3a420d3d09c8dc24f7da3c6ed776d0",
+        "train_paths": [
+          "..\\images\\train\\happy\\10351.jpg"
+        ],
+        "val_paths": [
+          "..\\images\\validation\\happy\\20025.jpg"
+        ]
+      },
+      {
+        "sha256": "0242799fea6a1e2d0de38d85d1afb3c6bf66dd8127fefe2bf83eb79e0f83ab98",
+        "train_paths": [
+          "..\\images\\train\\disgust\\12058.jpg",
+          "..\\images\\train\\disgust\\18221.jpg",
+          "..\\images\\train\\disgust\\31368.jpg"
+        ],
+        "val_paths": [
+          "..\\images\\validation\\disgust\\12417.jpg"
+        ]
+      },
+      {
+        "sha256": "025c6f20e9d8bcccc1c2e8cb4a26c9cfdc7632ccc4e9bfb8eb8a1b203bfb49d2",
+        "train_paths": [
+          "..\\images\\train\\sad\\33081.jpg"
+        ],
+        "val_paths": [
+          "..\\images\\validation\\sad\\2478.jpg"
+        ]
+      },
+      {
+        "sha256": "02db770e4affa8782fb63a958c059b18bd7c4778a207ec0d811a0d92b21c4234",
+        "train_paths": [
+          "..\\images\\train\\surprise\\33313.jpg"
+        ],
+        "val_paths": [
+          "..\\images\\validation\\surprise\\11139.jpg"
+        ]
+      },
+      {
+        "sha256": "03192becda10d0b3a8c9403beff8a1c991f6d45fce37e382c9117c04954528f7",
+        "train_paths": [
+          "..\\images\\train\\fear\\23033.jpg",
+          "..\\images\\train\\fear\\5476.jpg"
+        ],
+        "val_paths": [
+          "..\\images\\validation\\fear\\15778.jpg"
+        ]
+      },
+      {
+        "sha256": "0333b2194e4d33b0bd4ab8e07a10fe5ba2c16051ac9a528ef378d8628ddb1284",
+        "train_paths": [
+          "..\\images\\train\\neutral\\4219.jpg"
+        ],
+        "val_paths": [
+          "..\\images\\validation\\neutral\\12272.jpg"
+        ]
+      },
+      {
+        "sha256": "04c63ec5ebfe055f87757a8597131c602efdde75fc89736e6ce68cdf8b87c8f1",
+        "train_paths": [
+          "..\\images\\train\\happy\\736.jpg"
+        ],
+        "val_paths": [
+          "..\\images\\validation\\happy\\15621.jpg"
+        ]
+      },
+      {
+        "sha256": "0535d315faabcce80555fef598875587a557f27d4ceefdb028598a12c2dd02cf",
+        "train_paths": [
+          "..\\images\\train\\surprise\\6322.jpg"
+        ],
+        "val_paths": [
+          "..\\images\\validation\\surprise\\4243.jpg"
+        ]
+      },
+      {
+        "sha256": "053ad607cbb119bab4f61b6c32cea7fb433dc032317c518e990e7ecf8861001e",
+        "train_paths": [
+          "..\\images\\train\\fear\\5234.jpg"
+        ],
+        "val_paths": [
+          "..\\images\\validation\\fear\\4858.jpg"
+        ]
+      },
+      {
+        "sha256": "0640746e473d31a5d93cf700b24c9d0855d995a5d2299f7a456f0aff60172af7",
+        "train_paths": [
+          "..\\images\\train\\sad\\33743.jpg"
+        ],
+        "val_paths": [
+          "..\\images\\validation\\sad\\32818.jpg"
+        ]
+      },
+      {
+        "sha256": "069671f60acf498bf5d006adadbdd1c0486e11ce5a94c036ffa806496b381fb5",
+        "train_paths": [
+          "..\\images\\train\\angry\\30213.jpg"
+        ],
+        "val_paths": [
+          "..\\images\\validation\\angry\\29669.jpg"
+        ]
+      },
+      {
+        "sha256": "0699573b9d9eb17662cb8f6e97f081f2a2a5a98dc8df24edde7af1a459a27e63",
+        "train_paths": [
+          "..\\images\\train\\surprise\\22648.jpg",
+          "..\\images\\train\\surprise\\4407.jpg",
+          "..\\images\\train\\surprise\\6847.jpg"
+        ],
+        "val_paths": [
+          "..\\images\\validation\\surprise\\7865.jpg"
+        ]
+      },
+      {
+        "sha256": "077ddf7fc8ebdd692b2464e46efb85adda17cf4ceb3423a9772be713403ff379",
+        "train_paths": [
+          "..\\images\\train\\fear\\23984.jpg"
+        ],
+        "val_paths": [
+          "..\\images\\validation\\fear\\4540.jpg"
+        ]
+      },
+      {
+        "sha256": "07fa63e619051165d2366c28f7eb119f127322008533929dfd0193c9c71236b5",
+        "train_paths": [
+          "..\\images\\train\\surprise\\2130.jpg"
+        ],
+        "val_paths": [
+          "..\\images\\validation\\surprise\\2234.jpg"
+        ]
+      },
+      {
+        "sha256": "080d835ffe856c7cd65e9ffc357d6832f9683d9cf396170a7528d29014feb27d",
+        "train_paths": [
+          "..\\images\\train\\fear\\16513.jpg"
+        ],
+        "val_paths": [
+          "..\\images\\validation\\fear\\5263.jpg"
+        ]
+      },
+      {
+        "sha256": "0821d3bf7af9c814ecec25737d9df4b1cd629ce6624ed333662d0662fe3dfa39",
+        "train_paths": [
+          "..\\images\\train\\sad\\18318.jpg"
+        ],
+        "val_paths": [
+          "..\\images\\validation\\sad\\23991.jpg"
+        ]
+      }
+    ]
+  }
+}

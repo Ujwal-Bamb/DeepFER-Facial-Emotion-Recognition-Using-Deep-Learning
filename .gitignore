@@ -1,0 +1,29 @@
+# Data and raw images (keep outside Git tracking)
+data/
+images/
+*.zip
+*.tar.gz
+
+# Model weights and checkpoints
+*.pt
+*.pth
+*.onnx
+*.h5
+*.ckpt
+
+# Experiment tracking and outputs
+mlruns/
+outputs/
+artifacts/
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
