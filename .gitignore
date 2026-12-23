@@ -1,6 +1,6 @@
 # Data and raw images (keep outside Git tracking)
-data/
-images/
+/data/
+/images/
 *.zip
 *.tar.gz
 
