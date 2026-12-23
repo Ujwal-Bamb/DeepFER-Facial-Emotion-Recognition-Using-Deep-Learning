@@ -6,11 +6,12 @@ DeepFER classifies facial expressions into 7 emotion categories (`angry`, `disgu
 
 ## Verified Dataset Audit Findings (`reports/audit_report.json`)
 
-Actual results computed on `../images` (direct `train/<class>/` and `validation/<class>/` folders only):
+Actual results computed on one copy of the raw local archive:
 
-- **Train split**: `28,821` valid images, `0` corrupt files, `27,560` unique SHA-256 hashes, `1,055` duplicate groups (`1,261` extra duplicate files). All images are `48x48` grayscale (`L`).
-- **Validation split**: `7,066` valid images, `0` corrupt files, `6,984` unique SHA-256 hashes, `77` duplicate groups (`82` extra duplicate files). All images are `48x48` grayscale (`L`).
-- **Cross-split leakage**: **`510` overlapping SHA-256 hashes** appear in both `train` and `validation`. This is a meaningful real-world finding: raw validation metrics on the unmodified split will be slightly optimistic unless exact duplicates are removed or reported alongside a deduplicated split.
+- **Counts & integrity**: `28,821` train / `7,066` validation (`35,887` total), `0` corrupt files, all `48x48` grayscale (`L`) JPEGs.
+- **Blank / dark frames**: `18` images have brightness `< 15`, of which `12` are completely blank (`Brightness == 0`), leaving `6` additional very dark images.
+- **Duplicates & leakage**: `34,034` unique SHA-256 hashes, `1,516` duplicate hash groups (`1,853` extra duplicate copies), `57` conflicting-label hashes (`160` records), and **`510` overlapping train-validation hashes** (`1,212` records).
+- **Notebook status**: `notebooks/DeepFER_Capstone.ipynb` is refactored into 15 parts with canonical label mapping (`angry: 0, sad: 1, happy: 2, fear: 3, neutral: 4, disgust: 5, surprise: 6`), deduplicated 70/15/15 split, fixed `128 * 6 * 6` flatten in `CustomEmotionCNN`, frozen BatchNorm `.eval()` handling in `MobileNetV2`, validation-based model selection, and grayscale->3ch inference preprocessing. Training in Parts 9-11 is guarded by `RUN_TRAINING = False` (pending GPU execution).
 
 ## Error Analysis Notes
 

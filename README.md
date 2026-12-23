@@ -23,11 +23,13 @@ Note: If your extracted `images/` folder contains a nested duplicate `images/ima
 
 ## Verified Dataset Audit Summary
 
-Computed via `python -m src.data.audit --data-dir "../images" --output reports/audit_report.json`:
+Computed on one copy of the raw local archive (`35,887` total images, `0` corrupt):
 
-- **Train**: 28,821 valid, 0 corrupt, 27,560 unique SHA-256 hashes, 1,055 duplicate groups (1,261 extra files), all `48x48` grayscale (`L`).
-- **Validation**: 7,066 valid, 0 corrupt, 6,984 unique SHA-256 hashes, 77 duplicate groups (82 extra files), all `48x48` grayscale (`L`).
-- **Cross-split overlap**: 510 exact SHA-256 hashes appear in both `train` and `validation`. Keep this leakage finding in mind (or build a deduplicated manifest) when interpreting final validation metrics.
+- **Counts**: `28,821` train / `7,066` validation (`48x48` grayscale JPEG).
+- **Low-brightness / blank frames**: `18` images have brightness `< 15`, of which `12` are completely blank (`Brightness == 0`), leaving `6` additional very dark images.
+- **Duplicates & leakage**: `34,034` unique SHA-256 hashes, `1,516` duplicate hash groups (`1,853` extra duplicate copies), `57` conflicting-label hashes (`160` records), and `510` overlapping train-validation hashes (`1,212` records).
+- **Notebook execution status**: Parts 1-4 carry verified local execution outputs and 15 saved charts under `reports/figures/`. Parts 5-15 are refactored and statically verified (`RUN_TRAINING = False`; GPU training pending in Colab).
+- **Notebook design**: `notebooks/DeepFER_Capstone.ipynb` is **self-contained** for Google Colab portability (inline `CustomEmotionCNN` with fixed `128 * 6 * 6` flatten, inline `MobileNetV2` with frozen BatchNorm fix, and inline `RobustGradCAM`), while `src/` provides modular reusable scripts (`src/inference/realtime_demo.py`, etc.).
 
 ## Evaluation Metrics Summary
 

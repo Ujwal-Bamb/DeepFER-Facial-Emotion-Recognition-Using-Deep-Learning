@@ -72,7 +72,9 @@ def preprocess_roi(
         arr = (resized.astype(np.float32) / 255.0 - 0.5) / 0.5
         tensor = torch.from_numpy(arr[np.newaxis, np.newaxis, :, :])
     else:
-        rgb = cv2.cvtColor(roi, cv2.COLOR_BGR2RGB) if roi.ndim == 3 else np.stack([roi] * 3, axis=-1)
+        # Match FER training preprocessing: convert to grayscale first, then replicate to 3 identical channels.
+        gray = cv2.cvtColor(roi, cv2.COLOR_BGR2GRAY) if roi.ndim == 3 else roi
+        rgb = np.stack([gray] * 3, axis=-1)
         resized = cv2.resize(rgb, (img_size, img_size)).astype(np.float32) / 255.0
         mean = np.array([0.485, 0.456, 0.406], dtype=np.float32)
         std = np.array([0.229, 0.224, 0.225], dtype=np.float32)
