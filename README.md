@@ -93,10 +93,14 @@ python -m src.inference.realtime_demo --checkpoint outputs/best_model.pt
 - **Capstone Notebook**: `notebooks/DeepFER_Capstone.ipynb`
 - **Why the Dataset Is Hosted Externally**: Although the uncompressed `train/` (`28,821` files, `43.29 MB`) and `validation/` (`7,066` files, `10.60 MB`) splits total `53.89 MB`, pushing `35,887` individual image files to GitHub is slow/unsuitable for Git object storage and public redistribution of third-party facial images raises licensing and privacy concerns. Keep the dataset in **Google Drive** for Colab or locally outside the repo.
 - **Google Colab Setup**:
-  1. Zip only the `train/` and `validation/` folders (omitting any nested duplicate `images/images/`) into `images.zip`.
-  2. Upload `images.zip` to Google Drive at `MyDrive/DeepFER/images.zip` (or extract to `MyDrive/DeepFER/images/`).
-  3. Open `notebooks/DeepFER_Capstone.ipynb` in Google Colab, select **Runtime -> Change runtime type -> T4 GPU**, and run the setup cell (`1.2`). It automatically clones this repository, mounts Google Drive, extracts `images.zip` to `/content/fer_data` for fast I/O, and validates all 7 emotion folders.
-  4. Alternatively, set `os.environ["DEEPFER_DATA_DIR"] = "/path/to/images"` before running the setup cell.
+  1. Ensure the dataset ZIP is stored in Google Drive at:
+     ```text
+     My Drive / data science project / DeepFER: Facial Emotion Recognition Using Deep Learning / Face Emotion Recognition Dataset.zip
+     ```
+     (Colab path: `/content/drive/MyDrive/data science project/DeepFER: Facial Emotion Recognition Using Deep Learning/Face Emotion Recognition Dataset.zip`).
+  2. Open `notebooks/DeepFER_Capstone.ipynb` in Google Colab, select **Runtime -> Change runtime type -> T4 GPU**, and run Section `1.2`.
+  3. The setup cell automatically clones this repository, mounts Google Drive, verifies the ZIP exists, extracts it to `/content/fer_data/`, auto-detects the shallowest directory containing both `train/` and `validation/`, sets `DEEPFER_DATA_DIR`, and validates all 7 emotion folders.
+  4. Alternatively, set `os.environ["DEEPFER_DATA_DIR"] = "/path/to/images"` before running Section `1.2`.
 - **Expected Dataset Structure**:
   ```text
   images/
